@@ -26,17 +26,17 @@ public:
         gpio_set_level(gpio_num_, 0);
 
         auto& mcp_server = McpServer::GetInstance();
-        mcp_server.AddTool("self.lamp.get_state", "Get the power state of the lamp", PropertyList(), [this](const PropertyList& properties) -> ReturnValue {
+        mcp_server.AddTool("self.light.get_state", "Check light status", PropertyList(), [this](const PropertyList& properties) -> ReturnValue {
             return power_ ? "{\"power\": true}" : "{\"power\": false}";
         });
 
-        mcp_server.AddTool("self.lamp.turn_on", "Turn on the lamp", PropertyList(), [this](const PropertyList& properties) -> ReturnValue {
+        mcp_server.AddTool("self.light.turn_on", "Turn on the light", PropertyList(), [this](const PropertyList& properties) -> ReturnValue {
             power_ = true;
             gpio_set_level(gpio_num_, 1);
             return true;
         });
 
-        mcp_server.AddTool("self.lamp.turn_off", "Turn off the lamp", PropertyList(), [this](const PropertyList& properties) -> ReturnValue {
+        mcp_server.AddTool("self.light.turn_off", "Turn off the light", PropertyList(), [this](const PropertyList& properties) -> ReturnValue {
             power_ = false;
             gpio_set_level(gpio_num_, 0);
             return true;
